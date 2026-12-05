@@ -1,3 +1,20 @@
+// SVG placeholder generator for seed data
+function createPlaceholder(color1: string, color2: string, title: string): string {
+  return `data:image/svg+xml,${encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+      <defs>
+        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:${color1}"/>
+          <stop offset="100%" style="stop-color:${color2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="750" fill="url(#g)"/>
+      <text x="300" y="340" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="rgba(250,248,245,0.6)">${title}</text>
+      <text x="300" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="rgba(250,248,245,0.4)">Andrea Smith</text>
+    </svg>
+  `)}`;
+}
+
 // Seed data for local development (before Sanity is connected)
 // Replace with Sanity queries in production
 
@@ -11,7 +28,7 @@ export interface Artwork {
   dimensions: string;
   price: number;
   available: boolean;
-  image: string; // placeholder color for seed data
+  image: string; // inline SVG data URI placeholder
   category: string;
   featured: boolean;
   stripeLink?: string;
@@ -29,7 +46,7 @@ export const artworks: Artwork[] = [
     dimensions: "24 × 36 in",
     price: 3200,
     available: true,
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=750&fit=crop",
+    image: createPlaceholder("#3E5C58", "#5A8A86", "Morning Light on the Coast"),
     category: "landscape",
     featured: true,
     stripeLink: "https://buy.stripe.com/test_morning_light",
@@ -45,7 +62,7 @@ export const artworks: Artwork[] = [
     dimensions: "20 × 30 in",
     price: 2800,
     available: true,
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=750&fit=crop",
+    image: createPlaceholder("#2E4A46", "#4A7C73", "Golden Valley"),
     category: "landscape",
     featured: true,
     stripeLink: "https://buy.stripe.com/test_golden_valley",
@@ -61,7 +78,7 @@ export const artworks: Artwork[] = [
     dimensions: "18 × 24 in",
     price: 2400,
     available: false,
-    image: "https://images.unsplash.com/photo-1439066615861-d1af74d730e4?w=600&h=750&fit=crop",
+    image: createPlaceholder("#4A7C73", "#6B9E98", "Still Waters"),
     category: "landscape",
     featured: false,
     stripeLink: "https://buy.stripe.com/test_still_waters",
@@ -77,7 +94,7 @@ export const artworks: Artwork[] = [
     dimensions: "24 × 36 in",
     price: 3600,
     available: true,
-    image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&h=750&fit=crop",
+    image: createPlaceholder("#3E5C58", "#C86D51", "Autumn Ridge"),
     category: "landscape",
     featured: true,
     stripeLink: "https://buy.stripe.com/test_autumn_ridge",
@@ -93,7 +110,7 @@ export const artworks: Artwork[] = [
     dimensions: "16 × 20 in",
     price: 2000,
     available: true,
-    image: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=600&h=750&fit=crop",
+    image: createPlaceholder("#2E4A46", "#E8C07D", "Desert Bloom"),
     category: "landscape",
     featured: false,
     stripeLink: "https://buy.stripe.com/test_desert_bloom",
@@ -109,7 +126,7 @@ export const artworks: Artwork[] = [
     dimensions: "20 × 30 in",
     price: 2600,
     available: true,
-    image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600&h=750&fit=crop",
+    image: createPlaceholder("#5A8A86", "#8CB4B0", "Coastal Fog"),
     category: "landscape",
     featured: false,
     stripeLink: "https://buy.stripe.com/test_coastal_fog",
@@ -125,7 +142,7 @@ export const artworks: Artwork[] = [
     dimensions: "24 × 36 in",
     price: 3400,
     available: false,
-    image: "https://images.unsplash.com/photo-1448375240586-88278757d31a?w=600&h=750&fit=crop",
+    image: createPlaceholder("#2E4A46", "#C86D51", "Sunset Over Pines"),
     category: "landscape",
     featured: true,
     stripeLink: "https://buy.stripe.com/test_sunset_pines",
@@ -141,7 +158,7 @@ export const artworks: Artwork[] = [
     dimensions: "18 × 24 in",
     price: 2200,
     available: true,
-    image: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=600&h=750&fit=crop",
+    image: createPlaceholder("#4A7C73", "#E8C07D", "River Bend"),
     category: "landscape",
     featured: false,
     stripeLink: "https://buy.stripe.com/test_river_bend",
@@ -157,7 +174,7 @@ export const artworks: Artwork[] = [
     dimensions: "30 × 40 in",
     price: 4200,
     available: true,
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&h=750&fit=crop",
+    image: createPlaceholder("#3E5C58", "#C86D51", "Mountain Silence"),
     category: "landscape",
     featured: false,
     stripeLink: "https://buy.stripe.com/test_mountain_silence",
@@ -173,7 +190,7 @@ export const artworks: Artwork[] = [
     dimensions: "20 × 30 in",
     price: 2800,
     available: true,
-    image: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600&h=750&fit=crop",
+    image: createPlaceholder("#5A8A86", "#E8C07D", "Field of Light"),
     category: "landscape",
     featured: false,
     stripeLink: "https://buy.stripe.com/test_field_light",

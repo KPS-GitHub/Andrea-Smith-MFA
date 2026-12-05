@@ -23,7 +23,7 @@ async function getFeatured(): Promise<
         id: a._id,
         slug: a.slug.current,
         title: a.title,
-        image: a.image?.asset?._ref ? `https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=750&fit=crop` : "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=750&fit=crop",
+        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=750&fit=crop",
         year: a.year,
         available: a.available,
         featured: a.featured,

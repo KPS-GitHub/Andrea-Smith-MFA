@@ -16,6 +16,10 @@ interface GalleryItemProps {
   featured?: boolean;
 }
 
+function isDataUri(url: string): boolean {
+  return url.startsWith("data:");
+}
+
 export default function GalleryItem({
   id,
   slug,
@@ -27,18 +31,11 @@ export default function GalleryItem({
 }: GalleryItemProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
-  const [imageError, setImageError] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(true);
 
   return (
     <>
-      {imageError ? (
-        <ArtworkPlaceholder
-          title={title}
-          year={year}
-          href={`/gallery/${slug}`}
-          className="shadow-md"
-        />
-      ) : (
+      {imgLoaded && !isDataUri(image) ? (
         <Link
           href={`/gallery/${slug}`}
           className="group block relative overflow-hidden rounded-md bg-bg-tertiary shadow-md hover:shadow-sm transition-shadow duration-200 ease-hover"
@@ -62,9 +59,8 @@ export default function GalleryItem({
                 isHovered ? "scale-102" : "scale-100"
               }`}
               placeholder="blur"
-              blurDataURL={image}
               loading="lazy"
-              onError={() => setImageError(true)}
+              onError={() => setImgLoaded(false)}
             />
           </div>
 
@@ -103,6 +99,13 @@ export default function GalleryItem({
             </div>
           )}
         </Link>
+      ) : (
+        <ArtworkPlaceholder
+          title={title}
+          year={year}
+          href={`/gallery/${slug}`}
+          className="shadow-md"
+        />
       )}
 
       {/* Detail Panel */}
