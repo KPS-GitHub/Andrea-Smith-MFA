@@ -10,6 +10,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "i.stripecdn.com",
       },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
     ],
   },
   rewrites: async () => {
