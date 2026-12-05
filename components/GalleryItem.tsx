@@ -65,7 +65,6 @@ export default function GalleryItem({
               blurDataURL={image}
               loading="lazy"
               onError={() => setImageError(true)}
-              priority={featured}
             />
           </div>
 
