@@ -104,13 +104,120 @@ RESEND_API_KEY=
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
 ```
 
-## Design Direction
-- Clean, minimal aesthetic — let the artwork be the focus
-- Neutral background (white or near-white)
-- Elegant typography (serif for headings, sans-serif for body)
-- Smooth transitions on gallery hover/detail views
-- Mobile-first responsive design
-- Subtle animations (fade-in, hover scale)
+## Style Guide
+
+### Design Direction
+For a single artist painting pastel landscapes with cool blue-green foundations and warm yellow, orange, and red accents, the site should act like a quiet, sun-lit gallery room. The goal is to let those subtle warm accents pop without competing against bright UI elements.
+
+### Color Tokens
+| Token | Hex | Usage |
+|---|---|---|
+| `--bg-primary` | `#FAF8F5` | Page background (warm off-white, paper-like) |
+| `--bg-secondary` | `#F4F1EA` | Card / panel backgrounds |
+| `--bg-tertiary` | `#EDE9E3` | Subtle dividers, inactive states |
+| `--text-primary` | `#2B2D2F` | Body text, headings (warm charcoal) |
+| `--text-secondary` | `#5A5F63` | Metadata, labels, secondary text |
+| `--text-tertiary` | `#8C9196` | Placeholders, disabled |
+| `--text-inverse` | `#FAF8F5` | Text on dark backgrounds |
+| `--accent-primary` | `#3E5C58` | Links, active states, primary buttons |
+| `--accent-hover` | `#C86D51` | Hover states (warm terracotta) |
+| `--accent-active` | `#2E4A46` | Focus / pressed states |
+| `--border-default` | `#E2DED6` | Subtle borders |
+| `--border-strong` | `#C8C4BC` | Stronger borders |
+| `--overlay-bg` | `rgba(43, 45, 47, 0.6)` | Modal / panel backdrop |
+| `--success` | `#4A7C59` | Availability indicators |
+| `--sold` | `#8C7A6B` | Sold / unavailable indicator |
+
+### Typography
+| Element | Font | Size (mobile → tablet → desktop) | Weight | Line Height | Letter Spacing |
+|---|---|---|---|---|---|
+| Artist name / hero | Cormorant Garamond | 36px → 48px → 64px | 500 | 1.1 | -0.02em |
+| H1 (page titles) | Cormorant Garamond | 28px → 36px → 48px | 600 | 1.2 | -0.01em |
+| H2 (section / series) | Cormorant Garamond | 22px → 28px → 36px | 500 | 1.3 | 0em |
+| H3 (artwork titles) | Cormorant Garamond | 18px → 22px → 28px | 500 | 1.35 | 0em |
+| Body text | Inter | 15px → 16px → 16px | 400 | 1.6 | 0em |
+| Metadata (dimensions, year) | Inter | 12px → 13px → 14px | 400 | 1.5 | 0.02em |
+| Nav links | Inter | 13px → 14px → 14px | 500 | 1 | 0.04em |
+| Button text | Inter | 13px → 14px → 14px | 500 | 1 | 0.06em |
+| Small / caption | Inter | 11px → 12px → 12px | 400 | 1.4 | 0.04em |
+
+### Spacing Scale
+| Token | Value | Usage |
+|---|---|---|
+| `--space-1` | 4px | Tight spacing (icon margins, tag gaps) |
+| `--space-2` | 8px | Small spacing (list items, padding) |
+| `--space-3` | 12px | Default padding |
+| `--space-4` | 16px | Component padding, gaps |
+| `--space-5` | 24px | Section padding |
+| `--space-6` | 32px | Component gaps |
+| `--space-7` | 40px | Section margins |
+| `--space-8` | 48px | Large gaps |
+| `--space-9` | 64px | Section / hero spacing |
+| `--space-10` | 80px | Hero / hero-to-grid spacing |
+| `--space-11` | 96px | Max section spacing |
+| `--space-12` | 128px | Max container margin |
+
+### Layout & Grid
+| Breakpoint | Min-width | Content max-width | Gallery columns |
+|---|---|---|---|
+| Mobile | 0px | 100% (16px side padding) | 1 col |
+| Tablet | 768px | 720px (32px side padding) | 2 cols |
+| Desktop | 1024px | 1024px (48px side padding) | 3 cols |
+| Wide | 1280px | 1280px (64px side padding) | 4 cols |
+
+### Border Radius
+| Token | Value | Usage |
+|---|---|---|
+| `--radius-sm` | 4px | Tags, small badges |
+| `--radius-md` | 8px | Cards, buttons |
+| `--radius-lg` | 12px | Panels, overlays |
+| `--radius-xl` | 16px | Hero sections |
+| `--radius-full` | 9999px | Avatars, pills |
+
+### Shadows
+| Token | Value | Usage |
+|---|---|---|
+| `--shadow-sm` | `0 1px 2px rgba(43,45,47,0.06)` | Card hover lift |
+| `--shadow-md` | `0 4px 12px rgba(43,45,47,0.08)` | Card default |
+| `--shadow-lg` | `0 8px 24px rgba(43,45,47,0.12)` | Modal / detail panel |
+| `--shadow-focus` | `0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent-primary)` | Focus rings |
+
+### Transitions
+| Property | Duration | Easing |
+|---|---|---|
+| Hover scale | 200ms | `cubic-bezier(0.25, 0.46, 0.45, 0.94)` |
+| Hover color | 150ms | `ease-out` |
+| Fade in / out | 300ms | `ease-in-out` |
+| Slide panel | 350ms | `cubic-bezier(0.16, 1, 0.3, 1)` |
+| Grid item reveal | 400ms | `ease-out` |
+
+### Focus Rings
+- Default: `outline: 2px solid var(--accent-primary); outline-offset: 2px;`
+- Visible focus for keyboard nav; hidden focus for mouse (using `:focus-visible`)
+
+### Animation: prefers-reduced-motion
+- Disable all hover scale animations
+- Reduce fade durations to 100ms
+- Disable slide panel animation (instant show/hide)
+- Keep fade transitions for modal backdrop
+
+### Image Behavior
+- Gallery tiles: object-fit cover, 4:5 portrait ratio (tall, like a painting)
+- Detail panel: object-fit contain, max 85vh height, background `--bg-secondary`
+- Hover on gallery tile: subtle `scale(1.02)` with shadow transition
+- Lazy load: `loading="lazy"`, `placeholder="blur"` with `--bg-tertiary` blur
+
+### Navigation
+- 4 items: **Selected Works** (home), **Available / Shop**, **About & Process**, **Contact**
+- Sticky header, `--bg-primary` background, `border-bottom: 1px solid var(--border-default)`
+- Active link: `--accent-primary` color, `border-bottom: 2px solid var(--accent-primary)`
+- Hover link: `--accent-hover` color
+- Mobile: hamburger → slide-in drawer from right, `--overlay-bg` backdrop
+
+### Footer
+- `--bg-primary` background, `--text-secondary` text
+- 3-column layout on desktop (logo, links, contact), stacked on mobile
+- Subtle top border `1px solid var(--border-default)`
 
 ## Constraints & Preferences
 - Artist must be able to manage content without coding
