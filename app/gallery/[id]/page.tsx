@@ -5,6 +5,7 @@ import { artworks as seedArtworks } from "@/gallery/artworks";
 import Link from "next/link";
 import DetailPanel from "@/components/DetailPanel";
 import { notFound } from "next/navigation";
+import ArtworkImageClient from "@/components/ArtworkImageClient";
 
 interface DetailPageProps {
   params: {
@@ -85,13 +86,7 @@ export default async function ArtworkDetailPage({ params }: DetailPageProps) {
         {/* Artwork Detail */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Image */}
-          <div className="relative bg-bg-secondary rounded-lg overflow-hidden" style={{ aspectRatio: "4/5" }}>
-            <img
-              src={artwork.image}
-              alt={artwork.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
+          <ArtworkImageClient image={artwork.image} title={artwork.title} />
 
           {/* Info */}
           <div className="flex flex-col justify-center">
