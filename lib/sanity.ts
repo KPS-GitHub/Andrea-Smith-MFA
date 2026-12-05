@@ -3,19 +3,31 @@ import imageUrlBuilder from "@sanity/image-url";
 
 // Sanity client configuration
 // Uses environment variables for secure access
-export const sanityClient = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "",
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
-  apiVersion: "2024-01-01",
-  useCdn: true, // CDN cache for better performance
-  token: process.env.SANITY_TOKEN,
-});
+// Only create client if projectId is configured
+const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
+const apiVersion = "2024-01-01";
+
+let sanityClient: ReturnType<typeof createClient> | null = null;
+
+if (projectId) {
+  sanityClient = createClient({
+    projectId,
+    dataset,
+    apiVersion,
+    useCdn: true, // CDN cache for better performance
+    token: process.env.SANITY_TOKEN,
+  });
+}
+
+export { sanityClient };
 
 // Sanity image URL builder helper
-const builder = imageUrlBuilder(sanityClient);
+const imageBuilder = sanityClient ? imageUrlBuilder(sanityClient) : null;
 
 export function urlFor(source: string | null) {
-  return source ? builder.image(source) : null;
+  if (!imageBuilder || !source) return null;
+  return imageBuilder.image(source);
 }
 
 // Artwork type matching Sanity schema
