@@ -70,6 +70,15 @@ const config: Config = {
         "smooth": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
         "panel": "cubic-bezier(0.16, 1, 0.3, 1)",
       },
+      animation: {
+        "fade-in": "fade-in 400ms ease-out forwards",
+      },
+      keyframes: {
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+      },
     },
   },
   plugins: [],
