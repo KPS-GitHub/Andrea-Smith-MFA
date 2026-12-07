@@ -1,6 +1,9 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ArtworkPlaceholder from "@/components/ArtworkPlaceholder";
+import JsonLDSchema from "@/components/JsonLDSchema";
+
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://andreasmithmfa.com";
 
 export const metadata = {
   title: "About & Process — Andrea Smith",
@@ -17,6 +20,18 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLDSchema
+        type="person"
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Andrea Smith",
+          jobTitle: "Visual Artist",
+          description: "Contemporary pastel landscape painter known for exploring the interplay between cool blue-green tones and warm yellow, orange, and red accents.",
+          url: `${baseUrl}/about`,
+          sameAs: ["https://instagram.com", "https://facebook.com"],
+        }}
+      />
       <Header />
 
       <main className="pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-32 px-4 sm:px-8 lg:px-12 max-w-content mx-auto">

@@ -1,9 +1,13 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GalleryGrid from "@/components/GalleryGrid";
+import JsonLDSchema from "@/components/JsonLDSchema";
 import { getAllArtworks, getAvailableArtworks } from "@/lib/sanityQueries";
 import { artworks as seedArtworks } from "@/gallery/artworks";
 import { Suspense } from "react";
+import type { Metadata } from "next";
+
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://andreasmithmfa.com";
 
 async function getArtworks(availableOnly: boolean) {
   try {
@@ -37,6 +41,19 @@ export default async function GalleryPage({ searchParams }: GalleryPageProps) {
 
   return (
     <>
+      <JsonLDSchema
+        type="webpage"
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: availableOnly ? "Available Works — Andrea Smith" : "All Works — Andrea Smith",
+          description: availableOnly
+            ? "Original pastel landscapes available for purchase."
+            : "A complete collection of Andrea Smith's pastel landscapes.",
+          url: `${baseUrl}/gallery${availableOnly ? "?available=true" : ""}`,
+          isPartOf: { "@type": "WebSite", name: "Andrea Smith Fine Art Portfolio", url: baseUrl },
+        }}
+      />
       <Header />
 
       <main className="pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-32 px-4 sm:px-8 lg:px-12 max-w-content mx-auto">

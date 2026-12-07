@@ -1,8 +1,12 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GalleryGrid from "@/components/GalleryGrid";
+import JsonLDSchema from "@/components/JsonLDSchema";
 import { getFeaturedArtworks } from "@/lib/sanityQueries";
 import { artworks as seedArtworks } from "@/gallery/artworks";
+import type { Metadata } from "next";
+
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://andreasmithmfa.com";
 
 // Use seed data when Sanity is not configured
 async function getFeatured(): Promise<
@@ -38,8 +42,34 @@ async function getFeatured(): Promise<
 export default async function HomePage() {
   const featured = await getFeatured();
 
+  const featuredArtworks = featured.map((a) => ({
+    name: a.title,
+    image: `${baseUrl}/gallery/${a.slug}`,
+    description: `Featured pastel landscape by Andrea Smith.`,
+  }));
+
   return (
     <>
+      <JsonLDSchema
+        type="organization"
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Andrea Smith Fine Art",
+          url: baseUrl,
+          sameAs: ["https://instagram.com", "https://facebook.com"],
+        }}
+      />
+      <JsonLDSchema
+        type="webpage"
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Andrea Smith — Fine Art Portfolio",
+          description: "Original pastel landscapes and available works by Andrea Smith.",
+          url: baseUrl,
+        }}
+      />
       <Header />
 
       {/* Hero Section */}
