@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLDSchema from "@/components/JsonLDSchema";
 import { getArtworkBySlug } from "@/lib/sanityQueries";
 import { artworks as seedArtworks } from "@/gallery/artworks";
 import Link from "next/link";
@@ -7,6 +8,9 @@ import DetailPanel from "@/components/DetailPanel";
 import { notFound } from "next/navigation";
 import ArtworkImageClient from "@/components/ArtworkImageClient";
 import ArtworkPlaceholder from "@/components/ArtworkPlaceholder";
+import type { Metadata } from "next";
+
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://andreasmithmfa.com";
 
 interface DetailPageProps {
   params: {
@@ -59,6 +63,37 @@ async function getArtwork(slug: string) {
   return null;
 }
 
+// Static params for ISR
+export function generateStaticParams() {
+  return seedArtworks.map((a) => ({ id: a.slug }));
+}
+
+export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
+  const artwork = await getArtwork(params.id);
+  const seed = seedArtworks.find((a) => a.slug === params.id);
+  const data = artwork || seed;
+
+  if (!data) {
+    return { title: "Artwork Not Found — Andrea Smith" };
+  }
+
+  return {
+    title: `${data.title} — Andrea Smith`,
+    description: data.description?.slice(0, 160) || `Original pastel artwork "${data.title}" by Andrea Smith. ${data.medium}, ${data.year}.`,
+    openGraph: {
+      title: `${data.title} — Andrea Smith`,
+      description: data.description?.slice(0, 160) || `Original pastel artwork by Andrea Smith.`,
+      type: "website",
+      images: [{ url: `${baseUrl}/gallery/${data.slug}`, width: 1200, height: 1500 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${data.title} — Andrea Smith`,
+      description: data.description?.slice(0, 160) || `Original pastel artwork by Andrea Smith.`,
+    },
+  };
+}
+
 export default async function ArtworkDetailPage({ params }: DetailPageProps) {
   const artwork = await getArtwork(params.id);
 
@@ -66,8 +101,24 @@ export default async function ArtworkDetailPage({ params }: DetailPageProps) {
     notFound();
   }
 
+  const artworkJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    name: artwork.title,
+    description: artwork.description,
+    contentUrl: artwork.image,
+    artist: {
+      "@type": "Person",
+      name: "Andrea Smith",
+      url: baseUrl,
+    },
+    dateCreated: artwork.year.toString(),
+    contentSize: `${artwork.dimensions} — ${artwork.medium}`,
+  };
+
   return (
     <>
+      <JsonLDSchema type="artwork" data={artworkJsonLd} />
       <Header />
 
       <main className="pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-32 px-4 sm:px-8 lg:px-12 max-w-content mx-auto">

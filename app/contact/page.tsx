@@ -3,7 +3,10 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
+import JsonLDSchema from "@/components/JsonLDSchema";
 import { useState } from "react";
+
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://andreasmithmfa.com";
 
 export const metadata = {
   title: "Contact — Andrea Smith",
@@ -22,6 +25,21 @@ export default function ContactPage() {
 
   return (
     <>
+      <JsonLDSchema
+        type="webpage"
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Contact — Andrea Smith",
+          description: "Get in touch with Andrea Smith to inquire about purchasing original artwork, prints, or commissions.",
+          url: `${baseUrl}/contact`,
+          about: {
+            "@type": "Person",
+            name: "Andrea Smith",
+            url: `${baseUrl}/about`,
+          },
+        }}
+      />
       <Header />
 
       <main className="pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-32 px-4 sm:px-8 lg:px-12 max-w-content mx-auto">
