@@ -225,3 +225,298 @@ For a single artist painting pastel landscapes with cool blue-green foundations 
 - SEO-friendly (metadata, Open Graph, structured data)
 - Accessible (WCAG contrast, keyboard navigation)
 - No complex cart system — per-artwork checkout is sufficient
+
+
+
+
+## General Dev Phases, Prompts, and Advice
+ Git Branch Workflow
+
+ Branch naming convention: phase-<N>-<short-name>
+ Merge command after each: git add -A && git
+ commit -m "<description>" && git checkout main
+ && git merge phase-<N>-<short-name> && git
+ branch -d phase-<N>-<short-name>
+
+ ────────────────────────────────────────────────
+
+ Phase 0 — Foundation
+
+
+
+ Prompt 1: Project config files
+ Create root-level config files: package.json
+ (scripts: dev/build/start/lint; deps: next@14,
+ react, typescript, tailwindcss, postcss,
+ @sanity/client, @sanity/image-url, resend, zod),
+ next.config.ts (image domains for Sanity/Stripe,
+ rewrites for /studio), tsconfig.json (@/*
+ alias), tailwind.config.ts (Cormorant Garamond +
+ Inter fonts, color tokens from AGENTS.md style
+ guide), postcss.config.mjs. Read AGENTS.md for
+ full style guide.
+
+ Then run:
+ git checkout -b phase-1-scaffolding
+ git add -A && git commit -m "Add project config:
+ package.json, next.config.js, tsconfig.json,
+ tailwind.config.ts, postcss.config.mjs"
+ git checkout main && git merge
+ phase-1-scaffolding && git branch -d
+ phase-1-scaffolding
+
+
+
+ Prompt 2: Root layout + global CSS
+ Create app/layout.tsx (Cormorant Garamond +
+ Inter via next/font/google, metadata, warm
+ off-white bg) and app/globals.css (Tailwind
+ directives, CSS custom properties from AGENTS.md
+ style tokens, base reset). Read AGENTS.md.
+
+ Then run:
+ git checkout -b phase-2-layout
+ git add -A && git commit -m "Add root layout and
+ global styles"
+ git checkout main && git merge phase-2-layout &&
+ git branch -d phase-2-layout
+
+ ────────────────────────────────────────────────
+
+ Phase 1 — Data Layer
+
+
+
+ Prompt 3: Sanity client + types + seed data
+ Create lib/sanity.ts (typed client, imageUrl
+ helper, Artwork interface), lib/sanityQueries.ts
+ (GROQ queries: getAll, getFeatured, getBySlug,
+ getByCategory), gallery/artworks.ts (10 mock
+ artworks). Read AGENTS.md.
+
+ Then run:
+ git checkout -b phase-3-data
+ git add -A && git commit -m "Add Sanity client,
+ queries, and seed data"
+ git checkout main && git merge phase-3-data &&
+ git branch -d phase-3-data
+
+ ────────────────────────────────────────────────
+
+ Phase 2 — Components
+
+
+
+ Prompt 4: Header
+ Create components/Header.tsx (4 nav items:
+ Selected Works, Available/Shop, About & Process,
+ Contact; serif logo; mobile hamburger drawer;
+ sticky; warm bg). Read AGENTS.md.
+
+ Then run:
+ git checkout -b phase-4a-header
+ git add -A && git commit -m "Add Header
+ component"
+ git checkout main && git merge phase-4a-header
+ && git branch -d phase-4a-header
+
+
+
+ Prompt 5: GalleryGrid + GalleryItem
+ Create components/GalleryGrid.tsx (responsive
+ grid, generous gaps) and
+ components/GalleryItem.tsx (thumbnail, hover
+ title, lazy-loaded, scale transition, click
+ opens DetailPanel). Read AGENTS.md.
+
+ Then run:
+ git checkout -b phase-4b-gallery
+ git add -A && git commit -m "Add GalleryGrid and
+ GalleryItem components"
+ git checkout main && git merge phase-4b-gallery
+ && git branch -d phase-4b-gallery
+
+
+
+ Prompt 6: DetailPanel
+ Create components/DetailPanel.tsx (full-screen
+ overlay, high-res image, metadata, Purchase
+ links to Stripe, Inquire opens mailto,
+ Escape/backdrop close, fade animation). Read
+ AGENTS.md.
+
+ Then run:
+ git checkout -b phase-4c-detail
+ git add -A && git commit -m "Add DetailPanel
+ component"
+ git checkout main && git merge phase-4c-detail
+ && git branch -d phase-4c-detail
+
+
+
+ Prompt 7: Footer
+ Create components/Footer.tsx (copyright, social
+ links, Contact CTA, minimal styling). Read
+ AGENTS.md.
+
+ Then run:
+ git checkout -b phase-4d-footer
+ git add -A && git commit -m "Add Footer
+ component"
+ git checkout main && git merge phase-4d-footer
+ && git branch -d phase-4d-footer
+
+ ────────────────────────────────────────────────
+
+ Phase 3 — Pages
+
+
+
+ Prompt 8: Home page
+ Create app/page.tsx (Header, hero section with
+ artist name/tagline, Featured Works grid,
+ scroll-to-gallery anchor). Read AGENTS.md.
+
+ Then run:
+ git checkout -b phase-5a-home
+ git add -A && git commit -m "Add home page"
+ git checkout main && git merge phase-5a-home &&
+ git branch -d phase-5a-home
+
+
+
+ Prompt 9: Gallery index
+ Create app/gallery/page.tsx (Header, page title,
+ category filter tabs, GalleryGrid with
+ seed/Sanity data, empty state). Read AGENTS.md.
+
+ Then run:
+ git checkout -b phase-5b-gallery
+ git add -A && git commit -m "Add gallery index
+ page"
+ git checkout main && git merge phase-5b-gallery
+ && git branch -d phase-5b-gallery
+
+
+
+ Prompt 10: Artwork detail + not-found
+ Create app/gallery/[id]/page.tsx (fetch by slug,
+ DetailPanel, Back to Gallery link, loading
+ state) and app/gallery/[id]/not-found.tsx (clean
+ 404 with gallery link). Read AGENTS.md.
+
+ Then run:
+ git checkout -b phase-5c-detail-page
+ git add -A && git commit -m "Add artwork detail
+ and not-found pages"
+ git checkout main && git merge
+ phase-5c-detail-page && git branch -d
+ phase-5c-detail-page
+
+ ────────────────────────────────────────────────
+
+ Phase 4 — Server Features
+
+
+
+ Prompt 11: Contact API + modal
+ Create app/api/contact/route.ts (POST handler,
+ Zod validation, Resend email) and
+ components/ContactModal.tsx. Read AGENTS.md.
+
+ Then run:
+ git checkout -b phase-6a-contact
+ git add -A && git commit -m "Add contact API
+ route and modal"
+ git checkout main && git merge phase-6a-contact
+ && git branch -d phase-6a-contact
+
+
+
+ Prompt 12: Sanity Studio
+ Set up studio/ with sanity.config.ts,
+ package.json, artwork schema (title, slug,
+ description, year, medium, dimensions, price,
+ available, image, category, featured,
+ stripeLink), and deployment docs. Read
+ AGENTS.md.
+
+ Then run:
+ git checkout -b phase-6b-studio
+ git add -A && git commit -m "Add Sanity Studio
+ setup"
+ git checkout main && git merge phase-6b-studio
+ && git branch -d phase-6b-studio
+
+ ────────────────────────────────────────────────
+
+ Phase 5 — Polish
+
+
+
+ Prompt 13: SEO + accessibility
+ Add dynamic metadata per page, JSON-LD
+ structured data, sitemap.ts, robots.txt, focus
+ rings, prefers-reduced-motion support, keyboard
+ navigation, alt text on all images. Read
+ AGENTS.md.
+
+ Then run:
+ git checkout -b phase-7a-seo-a11y
+ git add -A && git commit -m "Add SEO, structured
+ data, and accessibility"
+ git checkout main && git merge phase-7a-seo-a11y
+ && git branch -d phase-7a-seo-a11y
+
+
+
+ Prompt 14: README
+ Write comprehensive README.md (setup
+ instructions, env vars, CMS workflow, Vercel
+ deploy steps, Stripe setup notes). Read
+ AGENTS.md.
+
+ Then run:
+ git checkout -b phase-7b-readme
+ git add -A && git commit -m "Add comprehensive
+ README"
+ git checkout main && git merge phase-7b-readme
+ && git branch -d phase-7b-readme
+
+ ────────────────────────────────────────────────
+
+ Using Pi — Quick Reference
+
+ - Continue same conversation: just type your
+   next prompt. Pi keeps the session alive
+   automatically.
+ - Start fresh session: /new
+ - Resume a past session: /resume or pi
+   --continue
+ - See current session info: /session
+ - Compact (summarize old messages): /compact
+   (run if conversation gets long)
+ - Include a file in a prompt: type @ then the
+   filename
+ - Run a git command: !git status (output
+   included in conversation)
+ - Stop mid-task: Escape key
+ - What the AI needs: just the prompt text. Pi
+   reads AGENTS.md automatically for project
+   context. No need to re-paste the style guide
+   or project brief.
+
+ ────────────────────────────────────────────────
+
+ Notes
+
+ - Each prompt tells the AI to read AGENTS.md for
+   full context (project brief + complete style
+   guide)
+ - The AI will infer technical values (spacing
+   scale, exact font sizes, border radius, etc.)
+   from the style guide in AGENTS.md
+ - If Pi makes a mistake, say "undo that" or
+   "revert to the last commit" and it will fix it
+ - Verify branches with !git log --oneline after
+   each merge
