@@ -8,22 +8,6 @@ import { useState } from "react";
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://andreasmithmfa.com";
 
-import type { Metadata } from "next";
-
-export function generateMetadata(): Metadata {
-  return {
-    title: "Contact — Andrea Smith",
-    description:
-      "Get in touch with Andrea Smith to inquire about purchasing original artwork, prints, or commissions.",
-    openGraph: {
-      title: "Contact — Andrea Smith",
-      description:
-        "Get in touch with Andrea Smith to inquire about purchasing original artwork, prints, or commissions.",
-      type: "website",
-    },
-  };
-}
-
 export default function ContactPage() {
   const [modalOpen, setModalOpen] = useState(false);
 
